@@ -144,6 +144,18 @@
   details[open] summary::after { transform: rotate(45deg); }
   details p { color: var(--neblina); margin: 12px 0 0; max-width: 64ch; }
 
+  /* suporte */
+  .suporte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
+  .suporte form { display: grid; gap: 14px; padding: 28px; border: 1px solid var(--linha); border-radius: 20px; background: var(--tinta-2); }
+  .suporte label { display: grid; gap: 6px; font-weight: 700; }
+  .suporte input, .suporte textarea { font: 1rem/1.4 var(--texto); color: var(--papel); background: var(--tinta); border: 1px solid var(--linha); border-radius: 12px; padding: 13px 14px; }
+  .suporte textarea { min-height: 140px; resize: vertical; }
+  .suporte input:focus-visible, .suporte textarea:focus-visible { outline: 2px solid var(--ciano); outline-offset: 1px; border-color: transparent; }
+  .suporte .btn { justify-self: start; }
+  .suporte .aviso { min-height: 1.4em; margin: 0; color: var(--neblina); }
+  .suporte .aviso.ok { color: #7ef0b0; } .suporte .aviso.erro { color: #ff9cbc; }
+  .suporte ol { margin: 0; padding-left: 1.2em; color: var(--neblina); display: grid; gap: 10px; max-width: 46ch; }
+  @media (max-width: 860px) { .suporte { grid-template-columns: 1fr; gap: 28px; } }
   footer { border-top: 1px solid var(--linha); padding: 40px 0 60px; color: var(--neblina); font-size: .95rem; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
 
@@ -171,6 +183,7 @@
       <a href="#jogos">Jogos</a>
       <a href="#preco">Preço</a>
       <a href="#duvidas">Dúvidas</a>
+      <a href="#suporte">Suporte</a>
     </nav>
   </header>
 
@@ -181,7 +194,7 @@
         <p class="lead">Cada presente, seguidor e curtida do TikTok toca um som, mexe nos overlays e muda o que acontece dentro do jogo. Na hora.</p>
         <div class="acoes">
           <a class="btn btn-principal" data-baixar href="https://github.com/MYCKELIVE/myckelive-atualizacoes/releases/latest/download/Instalar-MYCKELIVE.exe">Baixar e testar grátis por 24 horas</a>
-          <a class="btn btn-zap" href="https://wa.me/5511957618021?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20MYCKELIVE" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-zap" href="#suporte">Falar com o suporte</a>
         </div>
         <small>Para Windows 10 e 11. Depois do teste, R$ 60 por mês no Pix.</small>
       </div>
@@ -312,7 +325,7 @@
             <li>Todos os overlays e todos os jogos, incluindo os que forem lançados</li>
             <li>Atualizações automáticas incluídas</li>
             <li>Pagamento por Pix, liberado na hora</li>
-            <li>Suporte pelo WhatsApp</li>
+            <li>Suporte dentro do programa, com resposta no seu e-mail</li>
           </ul>
           <a class="btn btn-principal" data-baixar href="https://github.com/MYCKELIVE/myckelive-atualizacoes/releases/latest/download/Instalar-MYCKELIVE.exe">Baixar e testar grátis</a>
         </div>
@@ -336,7 +349,7 @@
         </details>
         <details>
           <summary>Posso usar em mais de um computador?</summary>
-          <p>Cada licença vale para um computador. Trocou de PC? Chame no WhatsApp que a gente libera a troca.</p>
+          <p>Cada licença vale para um computador. Trocou de PC? Peça pelo suporte (no programa ou no formulário aqui embaixo) que a gente libera a troca.</p>
         </details>
         <details>
           <summary>A conexão com o TikTok é oficial?</summary>
@@ -348,12 +361,33 @@
         </details>
       </div>
     </section>
+
+    <section class="bloco" id="suporte">
+      <div class="wrap suporte">
+        <div>
+          <h2>Fale com o suporte</h2>
+          <p class="sub">Dúvida, problema ou troca de computador: mande por aqui. A resposta chega no seu e-mail.</p>
+          <ol>
+            <li>Informe o seu @ do TikTok, para a gente saber quem é você.</li>
+            <li>Coloque um e-mail que você confere: a resposta vai para ele.</li>
+            <li>Já usa o MYCKELIVE? Dá para falar pelo botão “Suporte” no canto do programa e ver a resposta lá mesmo.</li>
+          </ol>
+        </div>
+        <form id="formSuporte" novalidate>
+          <label>Seu @ do TikTok <input name="tiktok" maxlength="41" placeholder="@seuusuario" autocomplete="off" required></label>
+          <label>Seu e-mail <input name="email" type="email" maxlength="120" placeholder="voce@email.com" autocomplete="email" required></label>
+          <label>Mensagem <textarea name="mensagem" maxlength="3000" placeholder="Conte o que precisa…" required></textarea></label>
+          <button class="btn btn-principal" type="submit">Enviar mensagem</button>
+          <p class="aviso" id="avisoSuporte" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
       <span>MYCKELIVE, feito por quem faz live.</span>
-      <a href="https://wa.me/5511957618021?text=Oi!%20Quero%20saber%20mais%20sobre%20o%20MYCKELIVE" target="_blank" rel="noopener">WhatsApp (11) 95761-8021</a>
+      <a href="#suporte">Falar com o suporte</a>
     </div>
   </footer>
 
@@ -384,6 +418,37 @@
     let i = 0;
     mostra(cenas[i++]);
     setInterval(() => { mostra(cenas[i++ % cenas.length]); }, 2600);
+  })();
+</script>
+
+<script>
+  // Suporte do site: vai para a aba "Suporte" da planilha (você responde lá e a pessoa recebe no e-mail).
+  (() => {
+    const URL_SUPORTE = 'https://script.google.com/macros/s/AKfycbytYvCOVlq7_wtApHO-emjNCU5HhCVLNcQ_CnN2uS7EcDGNs6tXNNjeLB4PK3l_sEnzKw/exec?acao=suporte';
+    const form = document.getElementById('formSuporte'), aviso = document.getElementById('avisoSuporte');
+    const dizer = (t, tipo) => { aviso.textContent = t; aviso.className = 'aviso ' + (tipo || ''); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = form.elements, tiktok = f.tiktok.value.trim().replace(/^@+/, ''), email = f.email.value.trim(), mensagem = f.mensagem.value.trim();
+      if (!tiktok) { dizer('Informe o seu @ do TikTok.', 'erro'); return f.tiktok.focus(); }
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { dizer('Informe um e-mail válido: é por ele que a resposta chega.', 'erro'); return f.email.focus(); }
+      if (mensagem.length < 5) { dizer('Escreva a sua mensagem.', 'erro'); return f.mensagem.focus(); }
+      const botao = form.querySelector('button'); botao.disabled = true; dizer('Enviando…');
+      const corpo = JSON.stringify({ tipo: 'novo', origem: 'site', tiktok, email, mensagem });
+      try {
+        let r;
+        try {
+          const resp = await fetch(URL_SUPORTE, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: corpo });
+          r = await resp.json();
+        } catch (_) {
+          await fetch(URL_SUPORTE, { method: 'POST', mode: 'no-cors', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: corpo });
+          r = { ok: true, mensagem: 'Recebido! A resposta chega no seu e-mail.' };
+        }
+        if (!r.ok) throw new Error(r.mensagem || 'Não deu para enviar agora.');
+        dizer(r.mensagem || 'Recebido! A resposta chega no seu e-mail.', 'ok'); f.mensagem.value = '';
+      } catch (err) { dizer(err.message || 'Não deu para enviar agora. Tente de novo.', 'erro'); }
+      finally { botao.disabled = false; }
+    });
   })();
 </script>
 </body>
