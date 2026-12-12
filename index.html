@@ -1,455 +1,68 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MYCKELIVE · seu chat manda, sua live reage</title>
-<meta name="description" content="Programa para lives do TikTok: presentes, seguidores e curtidas tocam sons, mexem nos overlays e controlam jogos como Granny, Shred a Billion, The Classrooms, Missão Limpeza e Beber Água. 7 dias grátis.">
-<meta property="og:title" content="MYCKELIVE">
-<meta property="og:description" content="Presentes do TikTok viram sons, overlays e ações dentro do jogo. Teste grátis por 24 horas.">
-<link rel="icon" href="data:image/png;base64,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">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --tinta: #1a0f24;      /* fundo: roxo-tinta da madrugada de live */
-    --tinta-2: #24162f;
-    --linha: #3a2849;
-    --papel: #f6eef9;
-    --neblina: #b4a6c2;
-    --rosa: #ff2e88;       /* presente */
-    --ciano: #2ee6f0;      /* reação */
-    --ouro: #ffc94d;
-    --display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --texto: 'Figtree', system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--tinta); color: var(--papel); font: 400 1.0625rem/1.6 var(--texto); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  :focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; border-radius: 6px; }
-  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b0d14"><title>MYCKELIVE — Interatividade para suas lives</title><meta name="description" content="Transforme presentes, curtidas e seguidores do TikTok em sons, overlays e ações nos jogos. Teste MYCKELIVE grátis por 24 horas."><meta property="og:title" content="MYCKELIVE — Sua live, outro nível"><meta property="og:description" content="Interações para TikTok Live Studio e OBS. Teste grátis por 24 horas."><style>
+:root{--bg:#0b0d14;--panel:#121620;--line:#252b39;--text:#f5f7fc;--muted:#a2aabc;--red:#ff3856;--cyan:#52e3ed;--green:#54e0a1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button,a,summary{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}.wrap{max-width:1180px;margin:auto;padding:0 30px}.nav{height:78px;border-bottom:1px solid var(--line);background:#0b0d14ef;position:sticky;top:0;z-index:10;backdrop-filter:blur(16px)}.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:-1px;line-height:1}.brand em{color:var(--red);font-style:normal}.mark{display:grid;place-items:center;width:38px;height:38px;background:var(--red);border-radius:10px;box-shadow:0 5px 22px #ff385633;transform:skew(-5deg)}.mark svg{width:24px;height:24px}.navlinks{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:600;color:var(--muted)}.navlinks a:hover{color:white}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid transparent;border-radius:10px;background:var(--red);color:white;font-weight:800;padding:14px 21px;cursor:pointer;transition:transform .2s,background .2s;white-space:nowrap}.btn:hover{transform:translateY(-2px);background:#ed2848}.btn:disabled{opacity:.65;cursor:wait}.btn.small{font-size:13px;padding:10px 15px}.btn.secondary{background:#151923;border-color:#333a49;color:var(--text)}.btn.secondary:hover{background:#222837}.btn svg{width:19px;height:19px}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 35%,#14313c65,transparent 40%),radial-gradient(ellipse at 9% 40%,#45162666,transparent 45%)}.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(#000,transparent);pointer-events:none}.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:46px;padding-top:95px;padding-bottom:90px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,5.1vw,72px);line-height:1.04;letter-spacing:-3.9px;font-weight:900;margin:23px 0}.accent{color:var(--red)}.lead{font-size:17px;line-height:1.7;color:var(--muted);max-width:480px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:29px 0 19px}.meta{color:#a0a8ba;font-size:12px;display:flex;flex-wrap:wrap;gap:16px}.meta span:before{content:'✓';color:var(--green);margin-right:6px}.demo{position:relative;border:1px solid #354251;background:#0d111b;border-radius:18px;box-shadow:0 26px 80px #0009,0 0 45px #52e3ed0b;overflow:hidden}.demo-top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#181e29;border-bottom:1px solid #2c3544}.demo-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800}.live{background:#ff385619;color:#ff6b81;border:1px solid #ff38564d;font-size:10px;padding:4px 9px;border-radius:5px;letter-spacing:1px;font-weight:800}.demo-grid{display:grid;grid-template-columns:120px 1fr;min-height:350px}.side{padding:18px 10px;border-right:1px solid #252b39;display:grid;align-content:start;gap:8px;color:#929bad;font-size:11px}.side span{padding:8px;border-radius:6px;white-space:nowrap}.side .selected{background:#ff38561c;color:#ff8294;font-weight:700}.stage{padding:15px;min-width:0}.stage-label{display:flex;justify-content:space-between;gap:5px;font-size:10px;color:#a4adbf;margin-bottom:10px}.stage-label strong{color:var(--green)}.screen{height:145px;border:1px solid #31404c;border-radius:10px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 100%,#285260,transparent 60%),linear-gradient(125deg,#151e2c,#0d151e)}.screen:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0007,transparent 60%),repeating-linear-gradient(90deg,transparent 0 45px,#ffffff06 46px 47px)}.cross{position:absolute;top:32%;left:42%;font-size:36px;color:#52e3ed;filter:drop-shadow(0 0 15px #52e3ed80)}.event-banner{position:absolute;bottom:12px;left:12px;right:12px;padding:8px 10px;background:#0a0d14dd;border:1px solid #ff385669;border-radius:7px;color:#ff8294;font-size:12px;font-weight:800;text-align:center}.screen small{position:absolute;top:10px;left:12px;color:#b4bfca;font-size:9px;letter-spacing:1.4px}.feed-title{font-size:10px;color:#9fa8bb;text-transform:uppercase;letter-spacing:1.3px;margin:14px 0 7px}.event{display:flex;align-items:center;gap:9px;padding:8px 7px;border-bottom:1px solid #232b39;font-size:11px;line-height:1.35}.event i{font-style:normal;display:grid;place-items:center;background:#202637;border-radius:7px;width:29px;height:29px;font-size:15px;flex:none}.event b{display:block;color:#edf0f7}.event small{color:#929daf}.event .tag{margin-left:auto;color:var(--cyan);font-size:9px;font-weight:700;text-align:right}.demo-foot{border-top:1px solid #252b39;padding:9px 16px;display:flex;justify-content:space-between;color:#8791a5;font-size:10px}.demo-foot b{color:var(--green)}.demo-caption{text-align:center;color:#8490a3;font-size:11px;margin-top:11px}.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#10131c}.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding-top:23px;padding-bottom:23px;text-align:center;gap:8px}.trust strong{font-size:14px;display:block}.trust small{font-size:11px;color:var(--muted)}.trust .item+.item{border-left:1px solid var(--line)}section{padding:82px 0;scroll-margin-top:75px}.sectionhead{max-width:650px;margin:0 auto 38px;text-align:center}.sectionhead h2,.price-copy h2,.support-copy h2{font-size:clamp(30px,3.6vw,46px);line-height:1.13;letter-spacing:-1.8px;margin:13px 0}.sectionhead p,.price-copy p,.support-copy p{color:var(--muted);font-size:15px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:linear-gradient(145deg,#171b26,#11151e);border:1px solid var(--line);border-radius:15px;padding:25px;min-height:190px}.feature:hover{border-color:#ff38566b}.feature .ico{width:40px;height:40px;border-radius:10px;background:#ff385616;color:#ff6c83;display:grid;place-items:center;font-size:20px;margin-bottom:15px}.feature:nth-child(even) .ico{background:#52e3ed12;color:var(--cyan)}.feature h3{font-size:17px;letter-spacing:-.3px;margin-bottom:6px}.feature p{color:var(--muted);font-size:13px;line-height:1.65}.games-section{background:#10131c;border-top:1px solid #212632;border-bottom:1px solid #212632}.games{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}.game{grid-column:span 2;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#151923;display:flex;flex-direction:column}.game:nth-child(n+4){grid-column:span 3}.game-art{height:116px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 80%,var(--glow),transparent 70%),#11141c;border-bottom:1px solid var(--line)}.game-art:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 25px,#ffffff06 26px 27px)}.game-art svg{width:100px;height:100px;color:var(--tone);filter:drop-shadow(0 0 14px var(--glow));z-index:1}.game-art .gamebadge{position:absolute;top:10px;left:12px;z-index:2;color:var(--tone);font-size:10px;font-weight:800;background:#0a0c13bf;padding:4px 8px;border-radius:5px;letter-spacing:.7px}.game-body{padding:19px;flex:1}.game-body h3{font-size:20px;line-height:1.2;margin-bottom:6px}.game-body>p{font-size:13px;color:var(--muted);margin-bottom:14px}.effect{display:block;font-size:12px;color:#a9b2c3;margin:9px 0}.effect b{display:block;font-size:10px;color:#ff8799;letter-spacing:.7px;text-transform:uppercase}.effect.help b{color:var(--green)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{padding:23px 20px;border-top:1px solid #3b4656}.num{font-weight:900;font-size:30px;color:var(--cyan);letter-spacing:-1px}.step h3{font-size:18px;margin:8px 0}.step p{font-size:14px;color:var(--muted)}.price-section{padding:70px 0;background:radial-gradient(ellipse at 90% 70%,#431b2d80,transparent 55%),#10131c;border-block:1px solid var(--line)}.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.price-card{padding:31px;border-radius:20px;border:1px solid #ff385678;background:#151821;box-shadow:0 0 50px #ff385613}.price-card .price-label{font-size:12px;color:#ff8294;font-weight:800;text-transform:uppercase;letter-spacing:1.3px}.price{font-size:60px;line-height:1.2;font-weight:900;letter-spacing:-3px;margin:12px 0 3px}.price span{font-weight:400;font-size:15px;color:var(--muted);letter-spacing:0}.price-card p{color:var(--muted);font-size:13px}.price-card ul{list-style:none;padding:16px 0;margin:10px 0;border-top:1px solid var(--line)}.price-card li{font-size:14px;margin:10px 0;color:#d7dce7}.price-card li:before{content:'✓';color:var(--green);font-weight:900;margin-right:9px}.price-card .btn{width:100%}.faq{max-width:800px;margin:0 auto}.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:9px 0;padding:0 20px}.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;padding:17px 26px 17px 0;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:'+';position:absolute;right:0;color:var(--cyan);font-size:20px;top:13px}.faq details[open] summary:after{content:'−'}.faq details p{padding:0 0 18px;color:var(--muted);font-size:14px}.support-section{background:#10131c;border-top:1px solid var(--line)}.support-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:65px;align-items:start}.support-copy .support-tip{border-left:2px solid var(--cyan);padding-left:14px;margin-top:23px;color:#c5cfdd;font-size:14px}.form{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:24px;display:grid;gap:13px}.form label{font-size:13px;font-weight:700;display:grid;gap:6px}.form input,.form textarea{width:100%;border:1px solid #343c4b;border-radius:8px;background:#0c1018;padding:12px;color:white;min-width:0}.form textarea{min-height:110px;resize:vertical}.notice{font-size:13px;color:var(--muted);min-height:20px}.notice.ok{color:var(--green)}.notice.error{color:#ff9aab}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:12px}footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}footer .brand{font-size:17px}footer .mark{width:29px;height:29px}footer .mark svg{width:19px;height:19px}@media(max-width:960px){.navlinks{gap:14px}.hero-grid{gap:25px;padding-top:65px;padding-bottom:65px}.demo-grid{grid-template-columns:87px 1fr}.side{padding:12px 5px;font-size:9px}.side span{padding:6px}.hero h1{font-size:51px}.price-grid,.support-grid{gap:30px}.navlinks a:nth-child(4){display:none}}@media(max-width:740px){.wrap{padding-left:19px;padding-right:19px}.nav{height:64px}.navlinks{display:none}.nav .brand{font-size:19px}.nav .btn{font-size:11px;padding:9px 11px}.hero-grid{grid-template-columns:1fr;padding-top:48px;padding-bottom:45px;gap:30px}.hero h1{font-size:clamp(40px,10vw,58px);letter-spacing:-2.7px}.lead{font-size:15px}.actions .btn{font-size:13px;padding:13px 15px}.demo-grid{grid-template-columns:94px 1fr}.trust .wrap{grid-template-columns:1fr 1fr;row-gap:20px}.trust .item:nth-child(3){border-left:0}section{padding:56px 0}.features{grid-template-columns:1fr 1fr;gap:10px}.feature{padding:17px;min-height:180px}.games{grid-template-columns:1fr}.game,.game:nth-child(n+4){grid-column:auto}.steps,.price-grid,.support-grid{grid-template-columns:1fr;gap:20px}.step{padding:15px 10px}.price-card{padding:23px}.sectionhead{margin-bottom:25px}}@media(max-width:380px){.features{grid-template-columns:1fr}.demo-grid{grid-template-columns:1fr}.side{display:none}.actions .btn{width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 
-  /* topo */
-  .topo { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 800 1.35rem/1 var(--display); letter-spacing: -0.02em; }
-  .marca img { width: 40px; height: 40px; border-radius: 11px; }
-  .topo nav { display: flex; gap: 26px; font-weight: 500; color: var(--neblina); }
-  .topo nav a { text-decoration: none; }
-  .topo nav a:hover { color: var(--papel); }
-
-  /* botões */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 26px; border-radius: 14px; font: 700 1.05rem/1 var(--display); text-decoration: none; border: 2px solid transparent; cursor: pointer; }
-  .btn-principal { background: var(--rosa); color: #fff; box-shadow: 0 10px 0 -2px #a3115a; transition: transform .12s, box-shadow .12s; }
-  .btn-principal:hover { transform: translateY(2px); box-shadow: 0 8px 0 -2px #a3115a; }
-  .btn-principal:active { transform: translateY(8px); box-shadow: 0 2px 0 -2px #a3115a; }
-  .btn-zap { border-color: var(--linha); color: var(--papel); }
-  .btn-zap:hover { border-color: var(--ciano); }
-
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; padding: 40px 0 96px; }
-  .hero h1 { font: 800 clamp(2.8rem, 6.4vw, 5.2rem)/0.95 var(--display); letter-spacing: -0.045em; margin: 0 0 26px; }
-  .hero h1 .l2 { display: block; color: transparent; -webkit-text-stroke: 2px var(--papel); }
-  .hero p.lead { font-size: 1.2rem; color: var(--neblina); max-width: 34ch; margin: 0 0 34px; }
-  .hero .acoes { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .hero small { display: block; margin-top: 18px; color: var(--neblina); font-size: .92rem; }
-
-  /* a live (demonstração) */
-  .live { position: relative; aspect-ratio: 9 / 15; max-height: 640px; margin-inline: auto; width: 100%; max-width: 380px; border-radius: 34px; padding: 12px; background: #0d0713; border: 1px solid var(--linha); box-shadow: 0 40px 80px -30px rgba(255, 46, 136, .35); }
-  .tela { position: relative; height: 100%; border-radius: 24px; overflow: hidden; background:
-      radial-gradient(120% 80% at 50% 110%, #3b1d52 0%, transparent 60%),
-      linear-gradient(180deg, #160c20, #241233 70%, #2c143c); }
-  .tela .ao-vivo { position: absolute; top: 14px; left: 14px; background: var(--rosa); color: #fff; font: 700 .78rem/1 var(--display); padding: 6px 9px; border-radius: 7px; }
-  .tela .vendo { position: absolute; top: 14px; right: 14px; background: rgba(0,0,0,.35); font-size: .8rem; padding: 5px 9px; border-radius: 7px; }
-  /* o "jogo" ao fundo: corredor escuro da casa */
-  .casa { position: absolute; inset: 70px 22px 210px; border-radius: 14px; background:
-      linear-gradient(90deg, transparent 0 18%, rgba(255,255,255,.03) 18% 19%, transparent 19% 81%, rgba(255,255,255,.03) 81% 82%, transparent 82%),
-      linear-gradient(180deg, #120a19, #1d1128); overflow: hidden; }
-  .casa::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 46%; height: 80%; transform: translateX(-50%); background: radial-gradient(60% 50% at 50% 100%, rgba(46,230,240,.12), transparent 70%); }
-  .vovo { position: absolute; left: 50%; bottom: 10%; width: 54px; height: 120px; transform: translateX(-50%); }
-  .vovo .cab { width: 34px; height: 34px; margin: 0 auto; border-radius: 50%; background: #d9cbbd; box-shadow: inset 0 -6px 0 #b9a998; }
-  .vovo .corpo { width: 54px; height: 84px; margin-top: 2px; border-radius: 22px 22px 6px 6px; background: #4a3b55; }
-  .tela.congelada .vovo { filter: saturate(.2) brightness(1.4) hue-rotate(160deg); }
-  .tela.congelada .casa { box-shadow: inset 0 0 0 3px var(--ciano), inset 0 0 40px rgba(46,230,240,.35); }
-  .tela.apagao .casa { filter: brightness(.25); }
-  .efeito { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); font: 800 1.05rem/1.1 var(--display); text-align: center; color: var(--ciano); text-shadow: 0 2px 12px rgba(0,0,0,.6); opacity: 0; white-space: nowrap; }
-  .efeito.on { opacity: 1; }
-  /* faixa de presentes, de baixo para cima */
-  .feed { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 190px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
-  .toast { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: center; padding: 9px 11px; border-radius: 14px; background: rgba(26, 15, 36, .78); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(6px); font-size: .86rem; line-height: 1.25; animation: entra .45s cubic-bezier(.2, 1.4, .4, 1) both; }
-  .toast .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 1.2rem; background: rgba(255,46,136,.18); }
-  .toast b { font-weight: 600; }
-  .toast .acao { display: block; color: var(--ciano); font-weight: 600; }
-  @keyframes entra { from { opacity: 0; transform: translateY(18px) scale(.96); } }
-
-  /* seções */
-  section.bloco { padding: 96px 0; border-top: 1px solid var(--linha); }
-  .bloco h2 { font: 800 clamp(2rem, 4vw, 3.1rem)/1.02 var(--display); letter-spacing: -0.035em; margin: 0 0 18px; max-width: 18ch; }
-  .bloco .sub { color: var(--neblina); max-width: 56ch; margin: 0 0 48px; font-size: 1.12rem; }
-
-  /* o que faz: lista com tamanhos diferentes */
-  .recursos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
-  .rec { background: var(--tinta-2); border-radius: 22px; padding: 28px; }
-  .rec h3 { font: 700 1.35rem/1.15 var(--display); letter-spacing: -0.02em; margin: 0 0 10px; }
-  .rec p { margin: 0; color: var(--neblina); }
-  .rec.grande { grid-column: span 4; background: linear-gradient(135deg, #3a1340, #24162f 60%); }
-  .rec.grande h3 { font-size: 1.8rem; }
-  .rec.alto { grid-column: span 2; grid-row: span 2; }
-  .rec.meio { grid-column: span 2; }
-  .rec.faixa { grid-column: span 6; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; padding: 22px 28px; }
-  .rec.faixa h3 { margin: 0; }
-  .rec ul { margin: 14px 0 0; padding: 0; list-style: none; color: var(--papel); }
-  .rec li { padding: 7px 0; border-top: 1px solid var(--linha); }
-  .gatilhos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-  .gatilhos span { border: 1px solid var(--linha); border-radius: 999px; padding: 6px 12px; font-size: .9rem; }
-
-  /* jogos */
-  /* 5 jogos: 3 em cima, 2 embaixo (grade de 6 colunas; as linhas entre os cartões são o fundo aparecendo no espaço de 1px) */
-  .jogos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 24px; overflow: hidden; }
-  .jogo { padding: 32px 28px 30px; background: var(--tinta); grid-column: span 2; }
-  .jogo.embutido { grid-column: span 3; }
-  .jogo .selo { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; background: var(--rosa); color: #fff; font-size: .8rem; font-weight: 700; }
-  .jogo h3 { font: 800 1.6rem/1.05 var(--display); letter-spacing: -0.03em; margin: 0 0 6px; }
-  .jogo .tipo { color: var(--neblina); margin: 0 0 20px; font-size: .95rem; }
-  .jogo dl { margin: 0; }
-  .jogo dt { font-weight: 600; margin-top: 12px; }
-  .jogo dd { margin: 2px 0 0; color: var(--neblina); font-size: .97rem; }
-  .jogo dt.bom::before { content: '😇 '; } .jogo dt.mau::before { content: '😈 '; }
-
-  /* passos (é uma sequência de verdade) */
-  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: p; list-style: none; padding: 0; margin: 0; }
-  .passos li { counter-increment: p; }
-  .passos li::before { content: counter(p); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--rosa); font: 800 1.5rem/1 var(--display); margin-bottom: 18px; }
-  .passos h3 { font: 700 1.3rem/1.2 var(--display); margin: 0 0 8px; }
-  .passos p { margin: 0; color: var(--neblina); }
-
-  /* preço */
-  .preco { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-  .cartao { background: var(--papel); color: var(--tinta); border-radius: 28px; padding: 40px; }
-  .cartao .valor { font: 800 4.6rem/1 var(--display); letter-spacing: -0.05em; }
-  .cartao .valor small { font-size: 1.2rem; letter-spacing: 0; font-weight: 600; color: #6b5a78; }
-  .cartao ul { list-style: none; padding: 0; margin: 24px 0 30px; }
-  .cartao li { padding: 10px 0; border-top: 1px solid #e3d6ea; }
-  .cartao li::before { content: '✓'; color: var(--rosa); font-weight: 700; margin-right: 10px; }
-  .cartao .btn { width: 100%; }
-
-  /* dúvidas */
-  .duvidas { max-width: 760px; }
-  details { border-top: 1px solid var(--linha); padding: 20px 0; }
-  details:last-child { border-bottom: 1px solid var(--linha); }
-  summary { cursor: pointer; font: 700 1.18rem/1.3 var(--display); list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--rosa); font-size: 1.5rem; line-height: 1; transition: transform .2s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { color: var(--neblina); margin: 12px 0 0; max-width: 64ch; }
-
-  /* suporte */
-  .suporte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
-  .suporte form { display: grid; gap: 14px; padding: 28px; border: 1px solid var(--linha); border-radius: 20px; background: var(--tinta-2); }
-  .suporte label { display: grid; gap: 6px; font-weight: 700; }
-  .suporte input, .suporte textarea { font: 1rem/1.4 var(--texto); color: var(--papel); background: var(--tinta); border: 1px solid var(--linha); border-radius: 12px; padding: 13px 14px; }
-  .suporte textarea { min-height: 140px; resize: vertical; }
-  .suporte input:focus-visible, .suporte textarea:focus-visible { outline: 2px solid var(--ciano); outline-offset: 1px; border-color: transparent; }
-  .suporte .btn { justify-self: start; }
-  .suporte .aviso { min-height: 1.4em; margin: 0; color: var(--neblina); }
-  .suporte .aviso.ok { color: #7ef0b0; } .suporte .aviso.erro { color: #ff9cbc; }
-  .suporte ol { margin: 0; padding-left: 1.2em; color: var(--neblina); display: grid; gap: 10px; max-width: 46ch; }
-  @media (max-width: 860px) { .suporte { grid-template-columns: 1fr; gap: 28px; } }
-  footer { border-top: 1px solid var(--linha); padding: 40px 0 60px; color: var(--neblina); font-size: .95rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
-
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; gap: 48px; padding-bottom: 72px; }
-    .topo nav { display: none; }
-    .recursos { grid-template-columns: 1fr 1fr; }
-    .rec.grande, .rec.alto, .rec.meio, .rec.faixa { grid-column: span 2; grid-row: auto; }
-    .jogos { grid-template-columns: 1fr; }
-    .jogo, .jogo.embutido { grid-column: auto; }
-    .passos, .preco { grid-template-columns: 1fr; }
-    section.bloco { padding: 72px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .toast { animation: none; }
-    html { scroll-behavior: auto; }
-  }
-</style>
-</head>
-<body>
-  <header class="wrap topo">
-    <a class="marca" href="#"><img src="data:image/png;base64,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" alt="">MYCKELIVE</a>
-    <nav aria-label="Seções">
-      <a href="#recursos">O que faz</a>
-      <a href="#jogos">Jogos</a>
-      <a href="#preco">Preço</a>
-      <a href="#duvidas">Dúvidas</a>
-      <a href="#suporte">Suporte</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="wrap hero">
-      <div>
-        <h1>Seu chat manda.<span class="l2">Sua live reage.</span></h1>
-        <p class="lead">Cada presente, seguidor e curtida do TikTok toca um som, mexe nos overlays e muda o que acontece dentro do jogo. Na hora.</p>
-        <div class="acoes">
-          <a class="btn btn-principal" data-baixar href="https://github.com/MYCKELIVE/myckelive-atualizacoes/releases/latest/download/Instalar-MYCKELIVE.exe">Baixar e testar grátis por 24 horas</a>
-          <a class="btn btn-zap" href="#suporte">Falar com o suporte</a>
-        </div>
-        <small>Para Windows 10 e 11. Depois do teste, R$ 60 por mês no Pix.</small>
-      </div>
-
-      <div class="live" aria-label="Exemplo de live com presentes virando ações no jogo">
-        <div class="tela" id="tela">
-          <span class="ao-vivo">AO VIVO</span><span class="vendo">👁 1,2 mil</span>
-          <div class="casa" aria-hidden="true"><div class="vovo"><div class="cab"></div><div class="corpo"></div></div></div>
-          <div class="efeito" id="efeito" aria-hidden="true"></div>
-          <div class="feed" id="feed" aria-live="off"></div>
-        </div>
-      </div>
-    </div>
-
-    <section class="bloco" id="recursos">
-      <div class="wrap">
-        <h2>Tudo o que a live precisa num programa só</h2>
-        <p class="sub">Você liga o programa, coloca o seu @ e escolhe o que cada presente faz. Funciona no TikTok Live Studio e no OBS.</p>
-        <div class="recursos">
-          <article class="rec grande">
-            <h3>Presente vira ação</h3>
-            <p>Escolha o presente pela imagem e decida o que acontece: som, vídeo, efeito no jogo ou tudo junto. Combo de presente soma o efeito.</p>
-            <div class="gatilhos" aria-label="O que pode disparar uma ação">
-              <span>🎁 Presentes</span><span>➕ Seguir</span><span>❤️ Curtidas</span><span>↗ Compartilhar</span><span>⌨ Teclas de atalho</span>
-            </div>
-          </article>
-          <article class="rec alto">
-            <h3>Overlays prontos</h3>
-            <p>Links para colar no Live Studio ou no OBS, com vários visuais para escolher.</p>
-            <ul>
-              <li>Metas de presentes e curtidas</li>
-              <li>Ranking de quem mais mandou</li>
-              <li>Desejo do espectador</li>
-              <li>Top presente e combo</li>
-              <li>Placar você contra o chat</li>
-              <li>Alertas e contagem regressiva</li>
-            </ul>
-          </article>
-          <article class="rec meio">
-            <h3>Sons com volume e corte</h3>
-            <p>Cada som com o volume e o trecho certos, sem editar arquivo.</p>
-          </article>
-          <article class="rec meio">
-            <h3>Editor de overlay</h3>
-            <p>Monte a sua tela arrastando, cortando e salvando presets.</p>
-          </article>
-          <article class="rec faixa">
-            <h3>Sem perder nada</h3>
-            <p>Backup automático a cada 3 horas e atualizações que chegam sozinhas.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="bloco" id="jogos">
-      <div class="wrap">
-        <h2>O chat joga junto com você</h2>
-        <p class="sub">Granny, Shred e Classrooms: instale o mod com um clique pelo próprio programa. Missão Limpeza e Beber Água já vêm dentro do MYCKELIVE, sem instalar nada.</p>
-        <div class="jogos">
-          <article class="jogo">
-            <h3>Granny: Legacy</h3>
-            <p class="tipo">Terror: o chat ajuda ou atrapalha você a fugir</p>
-            <dl>
-              <dt class="mau">Atrapalhar</dt><dd>Granny turbo, mais Grannies na casa, aranha do esgoto, armadilha de urso, apagão</dd>
-              <dt class="bom">Ajudar</dt><dd>Congelar a Granny, espingarda na mão, mostrar os itens, vida extra</dd>
-            </dl>
-          </article>
-          <article class="jogo">
-            <h3>Shred a Billion</h3>
-            <p class="tipo">O cofre enche com os presentes do chat</p>
-            <dl>
-              <dt class="mau">Atrapalhar</dt><dd>Avalanche de dinheiro, nota gigante com o nome de quem mandou, triturador travado</dd>
-              <dt class="bom">Ajudar</dt><dd>Raio e buraco negro que tiram dinheiro, triturador turbo, reset salvador</dd>
-            </dl>
-          </article>
-          <article class="jogo">
-            <h3>The Classrooms</h3>
-            <p class="tipo">Os monstros chegam com o nome de quem mandou</p>
-            <dl>
-              <dt class="mau">Atrapalhar</dt><dd>Cada presente solta um monstro diferente perto de você</dd>
-              <dt class="bom">Ajudar</dt><dd>Reset para a escola e placar automático de mortes e fases</dd>
-            </dl>
-          </article>
-          <article class="jogo embutido">
-            <p class="selo">Novo · já vem no programa</p>
-            <h3>Missão Limpeza</h3>
-            <p class="tipo">Um robô aspirador tenta limpar o mercado inteiro</p>
-            <dl>
-              <dt class="mau">Atrapalhar</dt><dd>Sujeira no chão, lixo espalhado, sujões com a foto de quem mandou, pombos, robô devagar ou travado e reset da loja</dd>
-              <dt class="bom">Ajudar</dt><dd>Turbo no robô, esfregão mágico, carrinho de faxina e a faxina geral que limpa a loja inteira</dd>
-            </dl>
-          </article>
-          <article class="jogo embutido">
-            <p class="selo">Novo · já vem no programa</p>
-            <h3>Beber Água</h3>
-            <p class="tipo">Seque o mar inteiro com um canudo gigante, em 10 níveis</p>
-            <dl>
-              <dt class="mau">Atrapalhar</dt><dd>Chuva, ondas e tsunami enchem o mar, o polvo do reset e tubarões que atacam o barco</dd>
-              <dt class="bom">Ajudar</dt><dd>Canudo gigante e redemoinho que secam o mar, e o presente que salva do polvo</dd>
-            </dl>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="bloco" id="comecar">
-      <div class="wrap">
-        <h2>Pronto em 5 minutos</h2>
-        <p class="sub">Não precisa instalar mais nada nem entender de programação.</p>
-        <ol class="passos">
-          <li><h3>Baixe e instale</h3><p>O instalador cria o ícone MYCKELIVE na Área de Trabalho. Clique em “Começar teste grátis”.</p></li>
-          <li><h3>Coloque o seu @</h3><p>Conecte a sua live do TikTok e escolha o que cada presente faz.</p></li>
-          <li><h3>Abra a live</h3><p>Cole os links dos overlays no Live Studio ou OBS e deixe o chat comandar.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="bloco" id="preco">
-      <div class="wrap preco">
-        <div>
-          <h2>Um plano, tudo liberado</h2>
-          <p class="sub">Teste tudo grátis por 24 horas. Gostou, renove pelo Pix dentro do próprio programa: libera na hora, sem esperar ninguém.</p>
-        </div>
-        <div class="cartao">
-          <div class="valor">R$ 60 <small>por mês</small></div>
-          <ul>
-            <li>Teste grátis de 24 horas</li>
-            <li>Todos os overlays e todos os jogos, incluindo os que forem lançados</li>
-            <li>Atualizações automáticas incluídas</li>
-            <li>Pagamento por Pix, liberado na hora</li>
-            <li>Suporte dentro do programa, com resposta no seu e-mail</li>
-          </ul>
-          <a class="btn btn-principal" data-baixar href="https://github.com/MYCKELIVE/myckelive-atualizacoes/releases/latest/download/Instalar-MYCKELIVE.exe">Baixar e testar grátis</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="bloco" id="duvidas">
-      <div class="wrap duvidas">
-        <h2>Dúvidas</h2>
-        <details>
-          <summary>Apareceu “O Windows protegeu o computador”. E agora?</summary>
-          <p>É normal em programas novos. Clique em “Mais informações” e depois em “Executar assim mesmo”. Só aparece na primeira instalação.</p>
-        </details>
-        <details>
-          <summary>Precisa de computador bom?</summary>
-          <p>Não. Roda em qualquer PC com Windows 10 ou 11 que já aguenta fazer live. Os jogos precisam estar instalados no seu computador.</p>
-        </details>
-        <details>
-          <summary>Funciona com o TikTok Live Studio e com o OBS?</summary>
-          <p>Sim. O programa dá os links dos overlays e dos sons; é só adicionar como fonte de navegador.</p>
-        </details>
-        <details>
-          <summary>Posso usar em mais de um computador?</summary>
-          <p>Cada licença vale para um computador. Trocou de PC? Peça pelo suporte (no programa ou no formulário aqui embaixo) que a gente libera a troca.</p>
-        </details>
-        <details>
-          <summary>A conexão com o TikTok é oficial?</summary>
-          <p>Não. O MYCKELIVE lê a sua live do mesmo jeito que outros programas de interação. Se o TikTok mudar algo, a correção chega por atualização automática.</p>
-        </details>
-        <details>
-          <summary>Como pago e como cancelo?</summary>
-          <p>O pagamento é mensal por Pix, dentro do programa. Não tem fidelidade: se não renovar, a licença simplesmente para no fim do mês.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="bloco" id="suporte">
-      <div class="wrap suporte">
-        <div>
-          <h2>Fale com o suporte</h2>
-          <p class="sub">Dúvida, problema ou troca de computador: mande por aqui. A resposta chega no seu e-mail.</p>
-          <ol>
-            <li>Informe o seu @ do TikTok, para a gente saber quem é você.</li>
-            <li>Coloque um e-mail que você confere: a resposta vai para ele.</li>
-            <li>Já usa o MYCKELIVE? Dá para falar pelo botão “Suporte” no canto do programa e ver a resposta lá mesmo.</li>
-          </ol>
-        </div>
-        <form id="formSuporte" novalidate>
-          <label>Seu @ do TikTok <input name="tiktok" maxlength="41" placeholder="@seuusuario" autocomplete="off" required></label>
-          <label>Seu e-mail <input name="email" type="email" maxlength="120" placeholder="voce@email.com" autocomplete="email" required></label>
-          <label>Mensagem <textarea name="mensagem" maxlength="3000" placeholder="Conte o que precisa…" required></textarea></label>
-          <button class="btn btn-principal" type="submit">Enviar mensagem</button>
-          <p class="aviso" id="avisoSuporte" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>MYCKELIVE, feito por quem faz live.</span>
-      <a href="#suporte">Falar com o suporte</a>
-    </div>
-  </footer>
-
+/* Interactive showcase */
+.showcase{--scene:#ff5576;isolation:isolate;box-shadow:0 24px 85px #000a,0 0 55px color-mix(in srgb,var(--scene) 11%,transparent)}.showcase .demo-top{height:48px}.demo-slash{font-weight:500;color:#8995aa;font-size:9px}.show-tabs{display:flex;gap:5px;padding:10px 10px 0;overflow:auto;scrollbar-width:thin}.show-tabs button{flex:1;white-space:nowrap;border:1px solid #2b3241;background:#141925;color:#aeb8ca;border-radius:7px;padding:7px 8px;font-size:10px;cursor:pointer;font-weight:700}.show-tabs button[aria-pressed=true]{color:var(--scene);border-color:var(--scene);background:color-mix(in srgb,var(--scene) 12%,#131722)}.show-inner{padding:12px}.show-heading{display:flex;justify-content:space-between;align-items:center;margin:1px 0 9px}.scene-kicker{color:var(--scene);font-size:9px;font-weight:800;letter-spacing:1.5px}.show-heading h3{font-size:20px;line-height:1.25;letter-spacing:-.6px}.scene-count{font-size:10px;color:#9da9bd;font-variant-numeric:tabular-nums}.show-visual{height:205px;position:relative;overflow:hidden;border:1px solid #303849;border-radius:10px;background:#101726;isolation:isolate}.show-visual svg.scene-art{width:100%;height:100%;display:block}.show-visual .scene-art{animation:sceneIn .55s ease both}.show-visual:after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 35px #0004;border-radius:inherit}.scene-chip{position:absolute;left:10px;top:10px;color:#fff;background:#080d18cc;border:1px solid #ffffff28;border-radius:5px;padding:4px 7px;font-size:9px;font-weight:800;letter-spacing:.5px;z-index:2}.scene-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.particle{position:absolute;left:var(--x);top:var(--y);font-size:var(--sz);filter:drop-shadow(0 0 8px var(--scene));animation:particle 2.6s var(--delay) infinite ease-out;opacity:0}.show-event{display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--scene) 8%,#151b26);border:1px solid color-mix(in srgb,var(--scene) 42%,#293140);border-radius:9px;padding:9px 10px;margin-top:9px;min-height:52px;animation:eventIn .45s ease both}.show-event .symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#0c111bcc;font-size:21px;flex:none}.show-event b{display:block;font-size:12px;line-height:1.2}.show-event small{display:block;color:#aab5c9;font-size:10px}.show-event .impact{margin-left:auto;text-align:right;color:var(--scene);font-size:10px;font-weight:900;max-width:40%;line-height:1.3}.show-sub{font-size:10px;color:#a5b0c3;min-height:32px;padding:7px 1px 0;line-height:1.4}.show-controls{display:flex;align-items:center;gap:7px;margin-top:5px}.show-controls>button{border:1px solid #333c4d;background:#1b2230;color:#dce4f3;display:grid;place-items:center;border-radius:6px;width:27px;height:27px;cursor:pointer;flex:none;font-size:16px;line-height:1}.scene-dots{display:flex;flex:1;gap:4px;align-items:center;justify-content:center}.scene-dots button{height:15px;flex:1;max-width:19px;padding:0;border:0;background:transparent;position:relative;cursor:pointer}.scene-dots button:after{content:'';position:absolute;inset:5px 0;border-radius:4px;background:#394354}.scene-dots button[aria-current=true]:after{background:var(--scene);box-shadow:0 0 9px var(--scene)}.show-progress{height:3px;background:#222b3a}.show-progress div{height:100%;width:0;background:var(--scene);box-shadow:0 0 12px var(--scene)}.showcase .demo-foot{font-size:9px}.fx-float{animation:floaty 2.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.fx-spin{animation:spin 5s linear infinite;transform-box:fill-box;transform-origin:center}.fx-pulse{animation:pulse 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.fx-wave{animation:wave 2s ease-in-out infinite alternate}.fx-fall{animation:fall 2s linear infinite}.fx-sweep{animation:sweep 2.8s ease-in-out infinite alternate}.fx-shake{animation:shake .55s infinite alternate}.audio-view{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:17px;height:100%;background:radial-gradient(ellipse at 60% 50%,#2c1e55,#111523 76%)}.audio-track{display:flex;align-items:center;gap:10px;padding:9px;background:#161a2be8;border:1px solid #474062;border-radius:8px;font-size:11px}.audio-track strong{display:block}.audio-track small{color:#b6aacc}.audio-icon{font-size:22px;color:#b3a0ff}.wave-bars{display:flex;align-items:center;height:45px;gap:3px;flex:1;justify-content:center}.wave-bars i{width:5px;max-width:8px;flex:1;height:var(--h);border-radius:3px;background:linear-gradient(#72e5ff,#a785ff);animation:equalize .75s ease-in-out infinite alternate;animation-delay:var(--d);transform-origin:center}.sound-volume{display:flex;align-items:center;gap:8px;color:#aeb6ce;font-size:10px}.sound-volume>div{height:5px;background:#34344b;border-radius:9px;flex:1}.sound-volume i{display:block;height:100%;width:82%;border-radius:9px;background:#a58bff}.mini-ui{height:100%;padding:13px;display:grid;align-content:center;gap:8px;background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--scene) 19%,#111827),#101522 80%)}.mini-title{font-size:12px;font-weight:800;color:#f1f5ff;display:flex;justify-content:space-between;align-items:center}.mini-title span{font-size:9px;color:var(--scene)}.mini-row{background:#181f2c;border:1px solid #333d4d;border-radius:7px;padding:7px 9px;display:flex;align-items:center;gap:8px;font-size:11px}.mini-row .mini-ico{font-size:19px}.mini-row strong{margin-left:auto;color:var(--scene)}.mini-bar{height:11px;border-radius:8px;background:#283244;overflow:hidden}.mini-bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#ff4268,var(--scene));border-radius:8px;animation:grow 1.4s ease-out both}.mini-overlay{position:relative;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#1e4461,#111525 70%);padding:14px}.mini-overlay .frame{position:absolute;inset:20px 20px 30px;border:2px solid var(--scene);border-radius:12px;box-shadow:0 0 16px color-mix(in srgb,var(--scene) 45%,transparent);display:grid;place-items:center;color:#aebdd2;font-size:12px}.mini-overlay .corner{position:absolute;width:8px;height:8px;border:2px solid #fff;background:var(--scene)}.mini-overlay .alert{position:absolute;bottom:12px;left:17%;right:17%;background:#141b2bee;border:1px solid var(--scene);color:#fff;padding:8px;text-align:center;border-radius:7px;font-size:11px;animation:floaty 2s ease-in-out infinite}.mini-overlay .tool{position:absolute;top:9px;right:10px;background:#101726;color:#aab7ca;border:1px solid #364152;border-radius:5px;font-size:9px;padding:4px 7px}.showcase.paused *, .showcase.paused *:before,.showcase.paused *:after{animation-play-state:paused!important}@keyframes sceneIn{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}@keyframes eventIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@keyframes particle{0%{opacity:0;transform:translateY(18px) scale(.6)}25%{opacity:.95}100%{opacity:0;transform:translateY(-75px) scale(1.2)}}@keyframes floaty{50%{transform:translateY(-9px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.1);opacity:.75}}@keyframes wave{to{transform:translateX(-45px)}}@keyframes fall{from{transform:translateY(-80px)}to{transform:translateY(120px)}}@keyframes sweep{to{transform:translateX(130px)}}@keyframes shake{to{transform:translateX(3px)}}@keyframes equalize{from{transform:scaleY(.35)}to{transform:scaleY(1)}}@keyframes grow{from{width:0}to{width:var(--w)}}@media(max-width:960px){.show-tabs{gap:4px}.show-tabs button{padding:6px;font-size:9px}.show-visual{height:185px}}@media(max-width:740px){.show-visual{height:205px}.show-tabs button{font-size:10px}}@media(max-width:380px){.show-tabs button{font-size:9px;padding:6px 5px}.show-event .impact{font-size:9px}}@media(prefers-reduced-motion:reduce){.showcase *,.showcase *:before,.showcase *:after{animation:none!important}}
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="logo" viewBox="0 0 24 24"><path fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M4 19V5l8 9 8-9v14"/></symbol><symbol id="download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol></svg>
+<header class="nav"><div class="wrap"><a class="brand" href="#inicio" aria-label="MYCKELIVE início"><span class="mark"><svg><use href="#logo"/></svg></span>MYCKE<em>LIVE</em></a><nav class="navlinks" aria-label="Navegação"><a href="#recursos">Recursos</a><a href="#jogos">Jogos</a><a href="#preco">Planos</a><a href="#duvidas">Dúvidas</a><a href="#suporte">Suporte</a></nav><a class="btn small" data-download href="https://github.com/MYCKELIVE/myckelive-atualizacoes/releases/latest/download/Instalar-MYCKELIVE.exe"><svg><use href="#download"/></svg> Baixar agora</a></div></header>
+<main id="inicio"><section class="hero" style="padding:0"><div class="wrap hero-grid"><div><div class="eyebrow"><span class="dot"></span> A próxima geração das suas lives</div><h1>Seu chat manda.<br>Sua live <span class="accent">reage.</span></h1><p class="lead">Transforme presentes, seguidores e curtidas do TikTok em sons, overlays e ações dentro dos jogos. Uma nova experiência para você e seu público.</p><div class="actions"><a class="btn" href="https://github.com/MYCKELIVE/myckelive-atualizacoes/releases/latest/download/Instalar-MYCKELIVE.exe"><svg><use href="#download"/></svg> Testar grátis por 24h</a><a class="btn secondary" href="#recursos">Explorar recursos ↓</a></div><div class="meta"><span>Windows 10 e 11</span><span>Teste de 24 horas</span></div><div style="font-size:11px;color:#8e97aa;margin-top:8px">Após o teste, R$ 60/mês via Pix.</div></div><div><div class="demo showcase" aria-label="Demonstração interativa dos recursos MYCKELIVE"><div class="demo-top"><div class="demo-title"><span class="dot"></span> MYCKELIVE <span class="demo-slash">/ VISÃO GERAL</span></div><span class="live">● AO VIVO</span></div><div class="show-tabs" id="showTabs" aria-label="Escolher demonstração"></div><div class="show-inner"><div class="show-heading"><div><div id="sceneCategory" class="scene-kicker">JOGOS INTERATIVOS</div><h3 id="sceneName">Granny: Legacy</h3></div><span class="scene-count" id="sceneCount">01 / 16</span></div><div class="show-visual" id="sceneVisual"></div><div class="show-event" id="sceneEvent"></div><div class="show-sub" id="sceneSub"></div><div class="show-controls"><button id="prevScene" aria-label="Demonstração anterior">‹</button><div id="sceneDots" class="scene-dots"></div><button id="nextScene" aria-label="Próxima demonstração">›</button><button id="pauseScene" aria-label="Pausar demonstração" title="Pausar">Ⅱ</button></div></div><div class="show-progress"><div id="sceneProgress"></div></div><div class="demo-foot"><span>Explore os recursos • Clique nas abas</span><b>● Simulação</b></div></div><p class="demo-caption">Demonstração interativa ilustrativa • Não é uma captura real do aplicativo.</p></div></div></section>
+<div class="trust"><div class="wrap"><div class="item"><strong>TikTok LIVE Studio</strong><small>Compatibilidade com overlays</small></div><div class="item"><strong>OBS Studio</strong><small>Fontes de navegador</small></div><div class="item"><strong>7 jogos interativos</strong><small>Seu público no controle</small></div><div class="item"><strong>Atualizações automáticas</strong><small>Sempre com novidades</small></div></div></div>
+<section id="recursos"><div class="wrap"><div class="sectionhead"><span class="eyebrow">01 / Recursos</span><h2>Tudo para elevar sua live.</h2><p>Uma única ferramenta para configurar interações, personalizar sua transmissão e envolver seu público em tempo real.</p></div><div class="features"><article class="feature"><div class="ico">◈</div><h3>Presentes viram ações</h3><p>Escolha presentes, seguidores, curtidas e compartilhamentos. Configure sons, vídeos, efeitos e atalhos, inclusive combos.</p></article><article class="feature"><div class="ico">▣</div><h3>Overlays profissionais</h3><p>Metas, rankings com temas, desejo do espectador, potes de presentes, top presente e combo, placares, alertas e contagens regressivas.</p></article><article class="feature"><div class="ico">♫</div><h3>Controle de áudio</h3><p>Personalize volume e trecho de cada som sem precisar editar o arquivo original.</p></article><article class="feature"><div class="ico">♜</div><h3>Jogos interativos</h3><p>Deixe o chat ajudar ou atrapalhar sua partida. Cada jogo já vem com automações prontas e o próprio desejo do espectador.</p></article><article class="feature"><div class="ico">✥</div><h3>Editor de overlays</h3><p>Arraste, ajuste, recorte e salve seus próprios presets para criar um visual único.</p></article><article class="feature"><div class="ico">⟳</div><h3>Backup e atualizações</h3><p>Backup automático a cada três horas e novas versões entregues pelo próprio aplicativo.</p></article><article class="feature"><div class="ico">⚔</div><h3>X1 de presentes, likes e moedas</h3><p>Rosa contra GG, ou o top 1 contra o top 2 com foto e lista de até 5. O overlay pode trocar sozinho entre os X1.</p></article><article class="feature"><div class="ico">✎</div><h3>Criador de GIFs</h3><p>Monte GIFs e imagens com os presentes do TikTok, textos e animações, já no formato de celular em pé.</p></article><article class="feature"><div class="ico">⌁</div><h3>OBS e celular</h3><p>Aplique cada overlay no OBS com um clique e use o celular como painel de botões, com Sound Pad e placar.</p></article></div></div></section>
+<section class="games-section" id="jogos"><div class="wrap"><div class="sectionhead"><span class="eyebrow">02 / Game library</span><h2>O chat joga com você.</h2><p>Instale os mods de Granny, Shred e The Classrooms pelo programa. Missão Limpeza, Beber Água, Limpa a Praia e Não Deixe Zerar já vêm integrados, com automações prontas.</p></div><div class="games">
+<article class="game"><div class="game-art" style="--glow:#8c233e;--tone:#ff7790"><span class="gamebadge">MOD · TERROR</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M20 48 50 20l30 28v37H20zM42 85V57h16v28M30 50h10v12H30m30-12h10v12H60"/><path d="M14 48 50 14l36 34"/></svg></div><div class="game-body"><h3>Granny: Legacy</h3><p>Escape da casa enquanto o chat muda o jogo.</p><span class="effect"><b>Atrapalhar</b>Granny turbo, mais Grannies, aranha, armadilhas de urso e de gelo, veneno, apagão e susto da Slendrina.</span><span class="effect help"><b>Ajudar</b>Congelar Granny, espingarda, revelar itens e vida extra.</span></div></article>
+<article class="game"><div class="game-art" style="--glow:#306b51;--tone:#66e6aa"><span class="gamebadge">MOD · SIMULAÇÃO</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><rect x="15" y="22" width="70" height="60" rx="6"/><circle cx="50" cy="52" r="17"/><path d="M50 35v34M33 52h34M22 82v6m56-6v6"/></svg></div><div class="game-body"><h3>Shred a Billion</h3><p>Os presentes enchem o cofre de dinheiro.</p><span class="effect"><b>Atrapalhar</b>Avalanche, nota gigante com nome do fã e triturador travado.</span><span class="effect help"><b>Ajudar</b>Raio, buraco negro, triturador turbo e reset.</span></div></article>
+<article class="game"><div class="game-art" style="--glow:#4e326f;--tone:#c4a2ff"><span class="gamebadge">MOD · TERROR</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M17 17h66v66H17zM17 17l25 25h16l25-25M17 83l25-25h16l25 25M42 42v16m16-16v16"/><circle cx="47" cy="50" r="2" fill="currentColor"/><circle cx="53" cy="50" r="2" fill="currentColor"/></svg></div><div class="game-body"><h3>The Classrooms</h3><p>Monstros com o nome de quem enviou o presente.</p><span class="effect"><b>Atrapalhar</b>Invocar diferentes monstros perto do jogador.</span><span class="effect help"><b>Ajudar</b>Reset para a escola e placar de mortes e fases.</span></div></article>
+<article class="game"><div class="game-art" style="--glow:#216b89;--tone:#72dfff"><span class="gamebadge">INTEGRADO · SIMULAÇÃO</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="50" cy="55" rx="34" ry="25"/><ellipse cx="50" cy="48" rx="34" ry="25"/><circle cx="50" cy="43" r="7"/><path d="M20 72l-9 10m69-10 9 10M32 75v9m36-9v9"/></svg></div><div class="game-body"><h3>Missão Limpeza</h3><p>Limpe um mercado inteiro com o robô aspirador ou com o esfregão em primeira pessoa.</p><span class="effect"><b>Atrapalhar</b>Sujeira com foto do fã, ratos do ralo, caminhão do lixo, tsunami, lentidão e reset.</span><span class="effect help"><b>Ajudar</b>Turbo, ratinho com esfregão, caminhão de bombeiros, limpeza geral e presente que salva do reset.</span></div></article>
+<article class="game"><div class="game-art" style="--glow:#175c92;--tone:#66caff"><span class="gamebadge">INTEGRADO · SIMULAÇÃO</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M10 68q10-12 20 0t20 0 20 0 20 0M10 80q10-12 20 0t20 0 20 0 20 0M30 50h42L59 64H42zM53 50V20h24v-8H45v38"/></svg></div><div class="game-body"><h3>Beber Água</h3><p>Seque o oceano com um canudo gigante em 10 níveis.</p><span class="effect"><b>Atrapalhar</b>Chuva, ondas, tsunami, polvo do reset e tubarões.</span><span class="effect help"><b>Ajudar</b>Canudo gigante, redemoinho e presente que salva do polvo.</span></div></article>
+<article class="game"><div class="game-art" style="--glow:#8a6a1c;--tone:#ffd36b"><span class="gamebadge">INTEGRADO · SIMULAÇÃO</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="74" cy="24" r="9"/><path d="M8 60q10-8 21 0t21 0 21 0 21 0M8 84h84M14 84q20-16 40-16t38 16M24 38q5-6 10 0 5-6 10 0M52 30q4-5 8 0 4-5 8 0"/><path d="M36 74l6-10h8l4 10z"/></svg></div><div class="game-body"><h3>Limpa a Praia</h3><p>Limpe uma praia do Caribe com aspirador, balde, mãos ou trator.</p><span class="effect"><b>Atrapalhar</b>Gaivotas, gente jogando lixo na areia e tsunami.</span><span class="effect help"><b>Ajudar</b>Limpadores, trator e a roleta que troca a sua ferramenta.</span></div></article>
+<article class="game"><div class="game-art" style="--glow:#8a2626;--tone:#ff7a6b"><span class="gamebadge">INTEGRADO · AÇÃO</span><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="60" r="24"/><path d="M58 40l8-8M66 32q6-8 14-4M80 20v-6M86 26h6M84 18l4-4"/><path d="M34 54a12 12 0 0 1 10-8"/></svg></div><div class="game-body"><h3>Não Deixe Zerar</h3><p>Corra com a bomba na mão por 50 níveis antes que o tempo acabe.</p><span class="effect"><b>Atrapalhar</b>Tira tempo, tapa, bolas na pista, controles invertidos, desce níveis, explosão e reset.</span><span class="effect help"><b>Ajudar</b>Mais tempo, sobe níveis, salva do reset e continuar o jogo no nível 50.</span></div></article>
+</div></div></section>
+<section id="comecar"><div class="wrap"><div class="sectionhead"><span class="eyebrow">03 / Primeiros passos</span><h2>Comece em poucos minutos.</h2><p>Não precisa programar. Configure suas interações e comece a transmissão.</p></div><div class="steps"><article class="step"><span class="num">01.</span><h3>Baixe e instale</h3><p>Abra o MYCKELIVE e selecione a opção de teste gratuito.</p></article><article class="step"><span class="num">02.</span><h3>Conecte seu @</h3><p>Informe o usuário do TikTok e escolha o efeito de cada presente.</p></article><article class="step"><span class="num">03.</span><h3>Entre ao vivo</h3><p>Adicione os links de overlays como fontes de navegador no OBS ou TikTok Live Studio.</p></article></div></div></section>
+<section class="price-section" id="preco"><div class="wrap price-grid"><div class="price-copy"><span class="eyebrow">04 / Assinatura</span><h2>Um plano.<br>Todo o potencial.</h2><p>Experimente os recursos por 24 horas gratuitamente. Se gostar, renove pelo Pix dentro do MYCKELIVE. A licença é liberada após a confirmação do pagamento.</p><p style="margin-top:20px;color:#e4e8f0">Sem fidelidade. Uma licença por computador.</p></div><div class="price-card"><div class="price-label">Acesso completo</div><div class="price">R$ 60 <span>/ mês</span></div><p>Pagamento mensal via Pix</p><ul><li>24 horas de teste gratuito</li><li>Todos os overlays e jogos atuais e futuros</li><li>Atualizações automáticas</li><li>Suporte pelo aplicativo, com retorno por e-mail</li></ul><a class="btn" href="https://github.com/MYCKELIVE/myckelive-atualizacoes/releases/latest/download/Instalar-MYCKELIVE.exe"><svg><use href="#download"/></svg> Baixar e testar grátis</a></div></div></section>
+<section id="duvidas"><div class="wrap"><div class="sectionhead"><span class="eyebrow">05 / Perguntas frequentes</span><h2>Ficou com alguma dúvida?</h2></div><div class="faq"><details><summary>Funciona no OBS e no TikTok LIVE Studio?</summary><p>Sim. Utilize os links de sons e overlays como fontes de navegador.</p></details><details><summary>Preciso de um computador potente?</summary><p>O aplicativo é para Windows 10 e 11. O desempenho depende também da transmissão e dos jogos utilizados; os jogos que exigem mods precisam estar instalados.</p></details><details><summary>O Windows exibiu um aviso de segurança. O que faço?</summary><p>O SmartScreen pode alertar sobre instaladores pouco conhecidos. Confirme que o arquivo veio do link oficial do MYCKELIVE e verifique-o com seu antivírus antes de decidir executar.</p></details><details><summary>Os jogos já vêm configurados?</summary><p>Sim. Cada jogo já vem com automações prontas ligando presentes, seguidores e curtidas às ações, e com a lista do desejo do espectador montada. Você pode mudar tudo quando quiser.</p></details><details><summary>Posso usar em vários computadores?</summary><p>Cada licença vale para um computador. Para trocar de PC, solicite a transferência pelo suporte.</p></details><details><summary>A conexão com o TikTok é oficial?</summary><p>Não. MYCKELIVE é uma ferramenta independente. Mudanças na plataforma podem exigir correções entregues por atualização.</p></details><details><summary>Como pagar ou cancelar?</summary><p>Renove mensalmente por Pix no aplicativo. Sem fidelidade: basta não renovar para que a licença expire ao final do período pago.</p></details></div></div></section>
+<section id="suporte" class="support-section"><div class="wrap support-grid"><div class="support-copy"><span class="eyebrow">06 / Suporte</span><h2>Estamos aqui para ajudar.</h2><p>Envie sua dúvida, relate um problema ou solicite a troca do computador vinculado à licença. A resposta chega ao seu e-mail.</p><div class="support-tip">Já usa o MYCKELIVE? Também é possível abrir um chamado diretamente pelo botão de suporte do aplicativo.</div></div><form class="form" id="formSuporte"><label>Seu @ do TikTok<input name="tiktok" placeholder="@seuusuario" required autocomplete="username"></label><label>Seu e-mail<input name="email" placeholder="voce@email.com" type="email" required autocomplete="email"></label><label>Mensagem<textarea name="mensagem" placeholder="Como podemos ajudar?" minlength="5" required></textarea></label><button type="submit" class="btn">Enviar mensagem →</button><div class="notice" id="notice" role="status"></div></form></div></section></main>
+<footer><div class="wrap"><a href="#inicio" class="brand"><span class="mark"><svg><use href="#logo"/></svg></span>MYCKE<em>LIVE</em></a><span>Feito por quem faz live. Ferramenta independente, sem afiliação oficial ao TikTok.</span><a href="#suporte">Suporte ↑</a></div></footer>
 <script>
-  // Demonstração do topo: presentes chegam e a "Granny" reage. Uma cena só, em repetição.
-  (() => {
-    const feed = document.getElementById('feed'), tela = document.getElementById('tela'), efeito = document.getElementById('efeito');
-    const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cenas = [
-      { ic: '🌹', quem: 'ana.gamer', o: 'mandou Rosa x5', acao: 'Granny congelou por 50 s', classe: 'congelada', fx: 'GRANNY CONGELADA' },
-      { ic: '➕', quem: 'pedrinho77', o: 'começou a seguir', acao: 'Som de porta rangendo', classe: '', fx: '' },
-      { ic: '🍩', quem: 'luiza_s', o: 'mandou Rosquinha', acao: 'Espingarda na mão', classe: '', fx: 'ESPINGARDA NA MÃO' },
-      { ic: '🌑', quem: 'zeca.br', o: 'mandou Galáxia', acao: 'Apagão por 20 s', classe: 'apagao', fx: 'APAGÃO' },
-      { ic: '❤️', quem: '500 curtidas', o: 'do chat', acao: 'Meta de curtidas: 82%', classe: '', fx: '' },
-    ];
-    const max = 4;
-    function mostra(c) {
-      const t = document.createElement('div');
-      t.className = 'toast';
-      t.innerHTML = `<span class="ic" aria-hidden="true">${c.ic}</span><span><b>@${c.quem}</b> ${c.o}<span class="acao">${c.acao}</span></span>`;
-      feed.appendChild(t);
-      while (feed.children.length > max) feed.firstElementChild.remove();
-      tela.classList.remove('congelada', 'apagao');
-      if (c.classe) tela.classList.add(c.classe);
-      efeito.textContent = c.fx; efeito.classList.toggle('on', !!c.fx);
-    }
-    if (parado) { cenas.slice(0, 3).forEach(mostra); return; }
-    let i = 0;
-    mostra(cenas[i++]);
-    setInterval(() => { mostra(cenas[i++ % cenas.length]); }, 2600);
-  })();
-</script>
 
-<script>
-  // Suporte do site: vai para a aba "Suporte" da planilha (você responde lá e a pessoa recebe no e-mail).
-  (() => {
-    const URL_SUPORTE = 'https://script.google.com/macros/s/AKfycbytYvCOVlq7_wtApHO-emjNCU5HhCVLNcQ_CnN2uS7EcDGNs6tXNNjeLB4PK3l_sEnzKw/exec?acao=suporte';
-    const form = document.getElementById('formSuporte'), aviso = document.getElementById('avisoSuporte');
-    const dizer = (t, tipo) => { aviso.textContent = t; aviso.className = 'aviso ' + (tipo || ''); };
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const f = form.elements, tiktok = f.tiktok.value.trim().replace(/^@+/, ''), email = f.email.value.trim(), mensagem = f.mensagem.value.trim();
-      if (!tiktok) { dizer('Informe o seu @ do TikTok.', 'erro'); return f.tiktok.focus(); }
-      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { dizer('Informe um e-mail válido: é por ele que a resposta chega.', 'erro'); return f.email.focus(); }
-      if (mensagem.length < 5) { dizer('Escreva a sua mensagem.', 'erro'); return f.mensagem.focus(); }
-      const botao = form.querySelector('button'); botao.disabled = true; dizer('Enviando…');
-      const corpo = JSON.stringify({ tipo: 'novo', origem: 'site', tiktok, email, mensagem });
-      try {
-        let r;
-        try {
-          const resp = await fetch(URL_SUPORTE, { method: 'POST', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: corpo });
-          r = await resp.json();
-        } catch (_) {
-          await fetch(URL_SUPORTE, { method: 'POST', mode: 'no-cors', headers: { 'content-type': 'text/plain;charset=utf-8' }, body: corpo });
-          r = { ok: true, mensagem: 'Recebido! A resposta chega no seu e-mail.' };
-        }
-        if (!r.ok) throw new Error(r.mensagem || 'Não deu para enviar agora.');
-        dizer(r.mensagem || 'Recebido! A resposta chega no seu e-mail.', 'ok'); f.mensagem.value = '';
-      } catch (err) { dizer(err.message || 'Não deu para enviar agora. Tente de novo.', 'erro'); }
-      finally { botao.disabled = false; }
-    });
-  })();
-</script>
-</body>
-</html>
+const svg=(body,bg='#101826')=>`<svg class="scene-art" viewBox="0 0 480 205" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="480" height="205" fill="${bg}"/>${body}</svg>`;
+const granny=()=>svg(`<defs><linearGradient id="hall" x2="0" y2="1"><stop stop-color="#272936"/><stop offset="1" stop-color="#090b11"/></linearGradient><radialGradient id="ice"><stop stop-color="#b5faff" stop-opacity=".5"/><stop offset="1" stop-color="#59e5ff" stop-opacity="0"/></radialGradient></defs><path d="M0 0L165 60H315L480 0V205L315 150H165L0 205Z" fill="#21232d"/><path d="M0 205L165 150H315L480 205" fill="#3b3540"/><path d="M165 60H315V150H165Z" fill="url(#hall)"/><path d="M0 0L165 60V150L0 205M480 0L315 60V150L480 205" fill="none" stroke="#4a4148" stroke-width="2"/><path d="M42 48L111 74V164L42 188Z M438 48L369 74V164L438 188Z" fill="#0d1019" stroke="#615057" stroke-width="3"/><ellipse cx="240" cy="116" rx="95" ry="80" fill="url(#ice)" class="fx-pulse"/><g class="fx-float"><path d="M225 85L255 85L269 157H210Z" fill="#a7b3bf" stroke="#d4efff"/><ellipse cx="240" cy="66" rx="16" ry="21" fill="#cbd3d8"/><path d="M223 64Q224 36 243 45L258 63" fill="#8e909b"/><path d="M225 95L199 136M255 95L281 136" stroke="#a7b3bf" stroke-width="10" stroke-linecap="round"/><circle cx="234" cy="65" r="2.8" fill="#e9feff"/><circle cx="246" cy="65" r="2.8" fill="#e9feff"/><path d="M205 155L192 88 240 45 286 84 275 155 240 180Z" fill="#58dbff28" stroke="#8aefff" stroke-width="2"/><path d="M192 88L275 155M286 84L205 155M240 45V180" stroke="#8aefff" opacity=".5"/></g><path d="M115 174H365" stroke="#6deaff" opacity=".35"/>`,'#151923');
+const cash=()=>svg(`<defs><linearGradient id="safe" x2="0" y2="1"><stop stop-color="#506b64"/><stop offset="1" stop-color="#142f2c"/></linearGradient></defs><path d="M0 174H480V205H0Z" fill="#172d30"/><rect x="115" y="35" width="250" height="144" rx="13" fill="url(#safe)" stroke="#8ca99c" stroke-width="3"/><rect x="128" y="48" width="223" height="118" rx="8" fill="#091e20" stroke="#4b7667"/><path d="M351 48L411 64V176L351 166Z" fill="#455a56" stroke="#799b89" stroke-width="2"/><circle cx="381" cy="112" r="14" fill="#172a28" stroke="#a5c7ad"/><path d="M367 112H395M381 98V126" stroke="#a5c7ad" stroke-width="3"/><g>${Array.from({length:18},(_,i)=>`<g transform="translate(${137+i%6*32} ${150-Math.floor(i/6)*15}) rotate(${i%3*6-6})"><rect width="36" height="16" rx="2" fill="#58b779" stroke="#b6e3a1"/><path d="M4 4H32V12H4Z" fill="none" stroke="#285f45"/><text x="18" y="12" fill="#dbffcd" font-size="10" text-anchor="middle">$</text></g>`).join('')}</g><g class="fx-fall">${[150,220,280].map((x,i)=>`<g transform="translate(${x} ${-15+i*30}) rotate(15)"><rect width="37" height="16" rx="2" fill="#71d38d"/><text x="18" y="12" fill="#16452e" font-size="12" text-anchor="middle">$</text></g>`).join('')}</g>`,'#102725');
+const classroom=()=>svg(`<path d="M0 0H480V205H0Z" fill="#1c2030"/><path d="M0 0L160 56H320L480 0M0 205L160 148H320L480 205M160 56V148M320 56V148" stroke="#596074" fill="none" stroke-width="3"/><rect x="184" y="57" width="112" height="42" fill="#454d55" stroke="#87968c"/><path d="M200 69H277M200 78H255" stroke="#b7c9a4"/><g fill="#303547" stroke="#7c7180">${[40,100,320,380].map(x=>`<path d="M${x} 130h65l15 35h-80Z"/><path d="M${x+5} 165v25m60-25v25"/>`).join('')}</g><g class="fx-pulse"><path d="M215 155Q202 110 218 83L240 72 263 85Q280 118 265 155L283 180H250L240 153 230 180H197Z" fill="#14101e" stroke="#a58aff" stroke-width="2"/><circle cx="232" cy="99" r="4" fill="#e0c8ff"/><circle cx="248" cy="99" r="4" fill="#e0c8ff"/><path d="M232 111L248 111" stroke="#d6c1ff" stroke-width="2"/></g><rect x="180" y="35" width="120" height="19" rx="5" fill="#211631" stroke="#9b79ff"/><text x="240" y="48" fill="#f3e7ff" font-size="10" text-anchor="middle">@viewer03</text>`);
+const clean=()=>svg(`<defs><pattern id="tile" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#294455"/><path d="M42 0H0V42" stroke="#55727d" fill="none"/></pattern></defs><rect width="480" height="205" fill="url(#tile)"/>${[0,365].map(x=>`<g transform="translate(${x} 20)"><rect width="115" height="115" rx="4" fill="#25303b" stroke="#6b93a0"/><path d="M0 38H115M0 77H115" stroke="#8499a2" stroke-width="3"/>${Array.from({length:15},(_,i)=>`<rect x="${7+i%5*21}" y="${8+Math.floor(i/5)*39}" width="14" height="26" rx="3" fill="${['#cc6b69','#edbd65','#6eb5bc','#79bb8a','#a891c2'][i%5]}"/>`).join('')}</g>`).join('')}<g fill="#775d41" opacity=".9">${[0,1,2,3,4,5].map((_,i)=>`<ellipse cx="${140+i*35}" cy="${135+i%2*25}" rx="15" ry="7"/>`).join('')}</g><g class="fx-sweep"><path d="M135 169L190 146V180Z" fill="#74edff" opacity=".2"/><ellipse cx="161" cy="155" rx="35" ry="22" fill="#0e1c29" stroke="#c0f8ff" stroke-width="2"/><ellipse cx="161" cy="149" rx="35" ry="22" fill="#587b89" stroke="#b6edf4"/><circle cx="161" cy="147" r="7" fill="#173d51" stroke="#78eaff"/><path d="M143 155H180" stroke="#61ebff" stroke-width="3"/></g>`);
+const water=()=>svg(`<defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#3ad3ea"/><stop offset="1" stop-color="#104171"/></linearGradient></defs><rect width="480" height="205" fill="#163a62"/><circle cx="382" cy="40" r="23" fill="#ffe9a6" opacity=".9"/><path d="M0 112Q65 95 120 112T240 112 360 112 480 112 600 112V205H0Z" fill="url(#sea)" class="fx-wave"/><path d="M0 133Q65 120 120 133T240 133 360 133 480 133 600 133" fill="none" stroke="#b6f8ff" stroke-width="3" class="fx-wave"/><path d="M240 142V46H311" fill="none" stroke="#deeff5" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"/><path d="M240 142V46H311" fill="none" stroke="#f78aa3" stroke-width="13" stroke-dasharray="22 12" stroke-linecap="round"/><g class="fx-spin"><ellipse cx="240" cy="151" rx="55" ry="13" fill="none" stroke="#d3fcff" stroke-width="3" stroke-dasharray="55 20"/><ellipse cx="240" cy="151" rx="32" ry="8" fill="none" stroke="#d3fcff" stroke-width="2" stroke-dasharray="25 12"/></g><path d="M20 180H460" stroke="#6cdafa" opacity=".4"/>`);
+const sound=()=>`<div class="audio-view"><div class="mini-title">Sons de interação <span>REPRODUZINDO</span></div><div class="audio-track"><span class="audio-icon">♫</span><div><strong>Alerta de presente</strong><small>Trecho personalizado</small></div><span style="margin-left:auto;color:#c8b5ff">▶</span></div><div class="wave-bars">${Array.from({length:39},(_,i)=>`<i style="--h:${12+(i*17%33)}px;--d:-${i%9*.1}s"></i>`).join('')}</div><div class="sound-volume">Volume <div><i></i></div> 82%</div></div>`;
+const ui=(title,status,rows,bar='')=>`<div class="mini-ui"><div class="mini-title">${title}<span>${status}</span></div>${rows.map(r=>`<div class="mini-row"><span class="mini-ico">${r[0]}</span><span>${r[1]}</span><strong>${r[2]}</strong></div>`).join('')}${bar}</div>`;
+const overlay=()=>`<div class="mini-overlay"><div class="frame">Área da transmissão${[[0,0],[100,0],[0,100],[100,100]].map(([x,y])=>`<i class="corner" style="left:${x}%;top:${y}%;transform:translate(-50%,-50%)"></i>`).join('')}</div><span class="tool">↔ Redimensionar · Mover</span><div class="alert">✦ NOVO SEGUIDOR · @viewer02</div></div>`;
+
+const beach=()=>svg(`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5fd0ff"/><stop offset="1" stop-color="#bff1ff"/></linearGradient><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#f6dc9b"/><stop offset="1" stop-color="#d9b066"/></linearGradient></defs><rect width="480" height="205" fill="url(#sky)"/><circle cx="400" cy="38" r="20" fill="#fff4b8"/><path d="M0 92Q60 84 120 92T240 92 360 92 480 92 600 92V128H0Z" fill="#1fb3cf" class="fx-wave"/><path d="M0 120Q80 108 160 118T320 116 480 122V205H0Z" fill="url(#sand)"/><g fill="#7b5a33">${[60,150,250,330,420].map((x,i)=>`<rect x="${x}" y="${150+i%2*18}" width="16" height="9" rx="2" transform="rotate(${i*17-20} ${x} 150)"/>`).join('')}</g><g fill="#e7eef5">${[90,200,300].map((x,i)=>`<circle cx="${x}" cy="${140+i*12}" r="5"/>`).join('')}</g><g class="fx-float" fill="none" stroke="#24313f" stroke-width="3" stroke-linecap="round">${[[150,40],[200,58],[255,34]].map(([x,y])=>`<path d="M${x-14} ${y}q7-9 14 0q7-9 14 0"/>`).join('')}</g><g class="fx-sweep"><rect x="40" y="150" width="62" height="26" rx="5" fill="#e8b33a" stroke="#7a5512" stroke-width="2"/><rect x="74" y="134" width="26" height="20" rx="3" fill="#cfe8f4" stroke="#7a5512" stroke-width="2"/><path d="M40 168H22L18 180H40" fill="#9aa3ad"/><circle cx="56" cy="178" r="9" fill="#2a2a2a"/><circle cx="92" cy="178" r="9" fill="#2a2a2a"/></g>`,'#5fd0ff');
+const bomb=()=>svg(`<defs><linearGradient id="pista" x2="0" y2="1"><stop stop-color="#3b2430"/><stop offset="1" stop-color="#1a1018"/></linearGradient></defs><rect width="480" height="205" fill="#120c14"/><path d="M200 60H280L400 205H80Z" fill="url(#pista)"/><path d="M240 60V205" stroke="#ffd166" stroke-width="2" stroke-dasharray="10 9" opacity=".6"/><path d="M190 64V38H290V64" fill="none" stroke="#ff4d5a" stroke-width="5"/><rect x="200" y="30" width="80" height="14" rx="3" fill="#ff4d5a"/><text x="240" y="41" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">MYCKELIVE</text><path d="M0 60L200 60 80 205H0Z" fill="#1d1320"/><path d="M480 60L280 60 400 205H480Z" fill="#1d1320"/><text x="40" y="110" fill="#ff4d5a" font-size="13" font-weight="800" transform="skewY(18)">MYCKELIVE</text><text x="372" y="230" fill="#ff4d5a" font-size="13" font-weight="800" transform="skewY(-18)">MYCKELIVE</text><g class="fx-pulse"><circle cx="240" cy="150" r="30" fill="#1b1b22" stroke="#555" stroke-width="2"/><circle cx="230" cy="140" r="7" fill="#ffffff22"/><path d="M256 126q10-14 22-10" stroke="#c9a46a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="279" cy="115" r="6" fill="#ffd166"/><circle cx="279" cy="115" r="11" fill="#ff8a3d" opacity=".4"/></g><rect x="372" y="12" width="96" height="30" rx="7" fill="#000a" stroke="#ff4d5a"/><text x="420" y="33" fill="#fff" font-size="17" font-weight="800" text-anchor="middle">00:42</text><rect x="12" y="14" width="150" height="8" rx="4" fill="#ffffff22"/><rect x="12" y="14" width="96" height="8" rx="4" fill="#ffd166"/>`,'#120c14');
+const x1=()=>`<div class="mini-ui"><div class="mini-title">X1 de presentes<span>01:24</span></div><div class="mini-row"><span class="mini-ico">🌹</span><span>Rosa</span><strong>62%</strong></div><div class="mini-bar" style="height:16px;background:#3a2a6b"><i style="--w:62%"></i></div><div class="mini-row"><span class="mini-ico">🎁</span><span>GG</span><strong style="color:#a48bff">38%</strong></div><div style="font-size:9px;color:#aab5c9">Troca sozinho entre X1 de presentes, de likes e de moedas</div></div>`;
+const scenes=[
+['Jogos','Granny: Legacy','#6beaff','❄','@viewer01 enviou Rosa','Granny congelada','CONGELAR','O chat interfere diretamente na partida.',granny,'❄'],
+['Jogos','Shred a Billion','#74e3a1','💸','@viewer02 enviou presente','Dinheiro adicionado ao cofre','AVALANCHE','Presentes podem ajudar ou atrapalhar o desafio.',cash,'$'],
+['Jogos','The Classrooms','#bd9aff','👻','@viewer03 enviou presente','Monstro invocado','MONSTRO','O nome do espectador aparece na interação.',classroom,'✦'],
+['Jogos','Missão Limpeza','#64e8ff','⚡','@viewer04 ativou turbo','Robô aspirador acelerado','TURBO','Interações de limpeza, sujeira e obstáculos.',clean,'✧'],
+['Jogos','Beber Água','#64c8ff','🌊','@viewer05 enviou presente','Canudo gigante ativado','CANUDO GIGANTE','O chat muda o desafio de secar o oceano.',water,'💧'],
+['Jogos','Limpa a Praia','#ffd166','🐦','@viewer07 enviou presente','Gaivotas sujando a areia','GAIVOTAS','O chat suja a praia ou chama limpadores e o trator.',beach,'🐚'],
+['Jogos','Não Deixe Zerar','#ff6b5a','💣','@viewer08 enviou presente','Tempo somado no relógio','+15 S','Leve a bomba até a chegada antes que o tempo zere.',bomb,'⏱'],
+['Sons','Sons personalizados','#b89bff','♫','@viewer02 começou a seguir','Alerta de áudio acionado','SOM ATIVADO','Escolha o som, ajuste o volume e recorte o trecho.',sound,'♪'],
+['Presentes','Interações e combos','#ff8ba5','🎁','@viewer06 enviou Rosa × 10','Combo reconhecido','COMBO ×10','Associe presentes, likes e seguidores a ações.',()=>ui('Presentes e eventos','COMBO ATIVO',[['🌹','Rosa','× 10'],['♥','Curtidas','+ 500'],['🎁','Presente','Ação ativada']]),'♥'],
+['Overlays','Metas da live','#65e8bd','♥','500 novas curtidas','Meta atualizada','72% DA META','Mostre o progresso de metas em tempo real.',()=>ui('Meta de curtidas','EM ANDAMENTO',[['♥','7.200 / 10.000','72%'],['🎁','Meta de presentes','18 / 25']],'<div class="mini-bar"><i style="--w:72%"></i></div>'),'♥'],
+['Overlays','Desejo do espectador','#c9a2ff','🎯','@viewer09 enviou Rosa','Desejo atualizado','3 / 5','Cada jogo tem a sua lista, com o que cada presente faz.',()=>ui('Desejo do espectador','NÃO DEIXE ZERAR',[['🌹','Rosa · −1 s de tempo','3 / 5'],['💜','GG · +1 s de tempo','8 / 10'],['🌌','Galáxia · reset','0 / 1']]),'✦'],
+['Rankings','Top apoiadores','#ffd47b','🏆','@viewer01 subiu no ranking','Novo primeiro lugar','TOP 1','Destaque top likes, moedas e combos do público.',()=>ui('Ranking de moedas','TOP 3',[['🥇','@viewer01','2.450'],['🥈','@viewer02','1.820'],['🥉','@viewer03','960']]),'✦'],
+['X1','X1 de presentes','#ff4d6d','⚔','Rosa contra GG','Rosa na frente','ROSA 62%','Duelo de presentes, likes ou moedas, com foto e lista de até 5.',x1,'⚔'],
+['Overlays','Alertas e placares','#ff769c','⚡','@viewer02 começou a seguir','Alerta exibido na tela','NOVO SEGUIDOR','Alertas, placares e contagens regressivas na transmissão.',()=>ui('Placar da live','ATUALIZADO',[['⚡','Ajudaram','24'],['🔥','Atrapalharam','18'],['⏱','Contagem regressiva','00:10']]),'✧'],
+['Editor','Editor de overlays','#64e8ff','▣','Ajuste de layout','Posição e tamanho personalizados','PRESET','Organize seus elementos e salve o visual.',overlay,'✦'],
+['Sistema','Configurações e backup','#74e3a1','✓','Backup automático','Configurações preservadas','BACKUP','Atualizações automáticas e ajustes do aplicativo.',()=>ui('Configurações','SISTEMA',[['⚙','Preferências','Configuradas'],['↻','Atualizações','Automáticas'],['✓','Backup','A cada 3h']]),'✧']
+];
+const showcase=document.querySelector('.showcase'),tabs=document.querySelector('#showTabs'),dots=document.querySelector('#sceneDots'),visual=document.querySelector('#sceneVisual'),progress=document.querySelector('#sceneProgress'),pauseBtn=document.querySelector('#pauseScene');let current=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,last=performance.now();const duration=4400;
+const categories=[['Jogos','♜'],['Sons','♫'],['Presentes','◈'],['Overlays','▣'],['Rankings','★'],['X1','⚔'],['Editor','✥'],['Sistema','⚙']];
+categories.forEach(([category,icon])=>{const b=document.createElement('button');b.textContent=icon+' '+category;b.dataset.category=category;b.onclick=()=>show(scenes.findIndex(s=>s[0]===category));tabs.append(b)});
+scenes.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s[1]);b.title=s[1];b.onclick=()=>show(i);dots.append(b)});
+function show(i){current=(i+scenes.length)%scenes.length;elapsed=0;last=performance.now();const [cat,name,color,icon,user,action,impact,sub,art,particle]=scenes[current];showcase.style.setProperty('--scene',color);document.querySelector('#sceneCategory').textContent=cat.toUpperCase()+' / DEMONSTRAÇÃO';document.querySelector('#sceneName').textContent=name;document.querySelector('#sceneCount').textContent=String(current+1).padStart(2,'0')+' / '+scenes.length;visual.innerHTML=art()+`<div class="scene-fx">${Array.from({length:7},(_,j)=>`<span class="particle" style="--x:${8+j*13}%;--y:${66+j%3*8}%;--sz:${10+j%3*5}px;--delay:${j*.3}s">${particle}</span>`).join('')}</div>`;const ev=document.querySelector('#sceneEvent');ev.innerHTML=`<span class="symbol">${icon}</span><div><b>${user}</b><small>${action}</small></div><span class="impact">${impact}</span>`;ev.style.animation='none';void ev.offsetWidth;ev.style.animation='';document.querySelector('#sceneSub').textContent=sub;[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===cat)));[...dots.children].forEach((b,j)=>b.setAttribute('aria-current',String(j===current)));progress.style.width='0%'}
+function syncPause(){showcase.classList.toggle('paused',paused);pauseBtn.textContent=paused?'▶':'Ⅱ';pauseBtn.title=paused?'Reproduzir':'Pausar';pauseBtn.setAttribute('aria-label',paused?'Reproduzir demonstração':'Pausar demonstração')}
+pauseBtn.onclick=()=>{paused=!paused;last=performance.now();syncPause()};document.querySelector('#prevScene').onclick=()=>show(current-1);document.querySelector('#nextScene').onclick=()=>show(current+1);function tick(now){if(!paused&&!document.hidden){elapsed+=Math.min(now-last,100);if(elapsed>=duration)show(current+1);progress.style.width=(elapsed/duration*100)+'%'}last=now;requestAnimationFrame(tick)}show(0);syncPause();requestAnimationFrame(tick);
+const support='https://script.google.com/macros/s/AKfycbytYvCOVlq7_wtApHO-emjNCU5HhCVLNcQ_CnN2uS7EcDGNs6tXNNjeLB4PK3l_sEnzKw/exec?acao=suporte';const form=document.querySelector('#formSuporte'),notice=document.querySelector('#notice');form.addEventListener('submit',async e=>{e.preventDefault();const f=form.elements;const tiktok=f.tiktok.value.trim().replace(/^@+/,''),email=f.email.value.trim(),mensagem=f.mensagem.value.trim();const say=(s,c='')=>{notice.textContent=s;notice.className='notice '+c};if(!tiktok||mensagem.length<5){say('Preencha seu usuário e a mensagem.','error');return}if(location.protocol==='file:'){say('Prévia local: nenhum chamado foi enviado. Publique o site para usar o suporte.');return}const btn=form.querySelector('button');btn.disabled=true;say('Enviando…');try{const res=await fetch(support,{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'novo',origem:'site',tiktok,email,mensagem})});const data=await res.json();if(!data.ok)throw new Error(data.mensagem||'Não foi possível enviar.');say(data.mensagem||'Recebido! A resposta chega no seu e-mail.','ok');f.mensagem.value=''}catch(err){say('Não foi possível confirmar o envio. Confira pelo suporte do aplicativo antes de reenviar.','error')}finally{btn.disabled=false}});
+</script></body></html>
