@@ -1,1 +1,12 @@
+{
+  "id": "natal-2026",
+  "ativo": true,
+  "tipo": "novidade",
+  "titulo": "🎄 Feliz Natal!",
   "mensagem": "Feliz Natal a todos! ❤️",
+  "botao": "Feliz Natal! 🎅",
+  "imagem": "https://raw.githubusercontent.com/MYCKELIVE/myckelive-atualizacoes/main/natal-2026.jpg",
+  "link": "https://raw.githubusercontent.com/MYCKELIVE/myckelive-atualizacoes/main/natal-2026.jpg",
+  "linkTexto": "Ver o cartão de Natal",
+  "ate": "2026-12-26T00:00:00-03:00"
+}
